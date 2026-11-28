@@ -32,6 +32,8 @@
       cursor: pointer;
       font-size: 14px;
       transition: 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .tab-button:hover { background: #292c3d; }
     .tab-button.active {
@@ -101,22 +103,22 @@
     <h1>📜 Правила сообщества</h1>
     <p class="subtitle">Выберите интересующий вас раздел</p>
     <div class="tabs">
-      <button class="tab-button active" onclick="showTab('rules1', this)">
+      <button type="button" class="tab-button active" data-tab="rules1">
         💬 Общение и поведение
       </button>
-      <button class="tab-button" onclick="showTab('rules2', this)">
+      <button type="button" class="tab-button" data-tab="rules2">
         🔞 Контент 18+/21+
       </button>
-      <button class="tab-button" onclick="showTab('rules3', this)">
+      <button type="button" class="tab-button" data-tab="rules3">
         🚫 Реклама и спам
       </button>
-      <button class="tab-button" onclick="showTab('bypass', this)">
+      <button type="button" class="tab-button" data-tab="bypass">
         🔄 Обход наказаний
       </button>
-      <button class="tab-button" onclick="showTab('appeal', this)">
+      <button type="button" class="tab-button" data-tab="appeal">
         📩 Апелляция
       </button>
-      <button class="tab-button admin-button" onclick="showTab('admin', this)">
+      <button type="button" class="tab-button admin-button" data-tab="admin">
         👷‍♂️ Как стать админом?
       </button>
     </div>
@@ -259,11 +261,9 @@
   </div>
 
   <script>
-    function showTab(tabId, button) {
-      document.querySelectorAll('.content').forEach(content => {
-        content.classList.remove('active');
-      });
-      document.querySelectorAll('.tab-button').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      document.getElementById(tabId).classList.add('active');
+    document.addEventListener('DOMContentLoaded', function() {
+      const buttons = document.querySelectorAll('.tab-button');
+      const contents = document.querySelectorAll('.content');
+
+      buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
