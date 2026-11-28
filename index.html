@@ -2,211 +2,311 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Правила сообщества</title>
+<title>Правила сообщества</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            background-color: #18191d;
-            color: #18191d;
-            margin: 0;
-            padding: 20px;
-            font-family: 'Manrope', sans-serif;
-        }
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #10111a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        .rules {
-            max-width: 850px;
-            margin: 40px auto;
-        }
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+}
 
-        h1 {
-            text-align: center;
-            font-size: 34px;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #a5a8b2;
-            margin-bottom: 35px;
-            font-size: 15px;
-        }
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
 
-        .rule {
-            background: #25272d;
-            border: 1px solid #343740;
-            border-radius: 16px;
-            padding: 25px;
-            margin-bottom: 22px;
-            transition: all 0.3s ease;
-        }
+header p {
+    color: #999bb5;
+    font-size: 15px;
+}
 
-        .rule:hover {
-            background: #2b2e35;
-            border-color: #626b91;
-            transform: translateY(-3px);
-        }
+/* КНОПКИ */
 
-        .rule h2 {
-            color: #9baaff;
-            margin-top: 0;
-            font-size: 23px;
-            font-weight: 800;
-        }
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
 
-        .rule h3 {
-            color: #ffffff;
-            margin-top: 25px;
-            font-size: 17px;
-            font-weight: 700;
-        }
+.tab-button {
+    background: #1c1e2b;
+    color: #aaaec5;
+    border: 1px solid #303247;
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
 
-        .rule p {
-            color: #c6c8d0;
-            line-height: 1.8;
-            font-size: 15px;
-            font-weight: 500;
-        }
+.tab-button:hover {
+    background: #292b40;
+    color: white;
+    transform: translateY(-2px);
+}
 
-        .warning {
-            background: #30291f;
-            border: 1px solid #78603b;
-            border-radius: 14px;
-            padding: 22px;
-            text-align: center;
-            line-height: 1.8;
-            color: #e9c98e;
-            font-size: 15px;
-        }
+.tab-button.active {
+    background: #6855d9;
+    color: white;
+    border-color: #806dff;
+    box-shadow: 0 4px 20px #6855d944;
+}
 
-        .date {
-            text-align: center;
-            color: #858995;
-            font-size: 13px;
-            margin-top: 30px;
-            padding-bottom: 20px;
-        }
+/* БЛОКИ С ПРАВИЛАМИ */
 
-        @media (max-width: 600px) {
-            body {
-                padding: 12px;
-            }
+.content {
+    display: none;
+    background: #1b1d29;
+    border: 1px solid #303247;
+    border-radius: 16px;
+    padding: 30px;
+    animation: appear 0.3s ease;
+}
 
-            h1 {
-                font-size: 26px;
-            }
+.content.active {
+    display: block;
+}
 
-            .rule {
-                padding: 19px;
-            }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
 
-            .rule h2 {
-                font-size: 20px;
-            }
-        }
-    </style>
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content h2 {
+    color: #a99aff;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.content h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-top: 25px;
+}
+
+.content p {
+    color: #c0c2d0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ПРЕДУПРЕЖДЕНИЕ */
+
+.warning {
+    margin-top: 25px;
+    padding: 20px;
+    background: #30271c;
+    border: 1px solid #715a35;
+    border-radius: 12px;
+    color: #e8c98d;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* ДАТА */
+
+.date {
+    text-align: center;
+    color: #77798e;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .tab-button {
+        width: 100%;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-<section class="rules">
+<div class="container">
 
+<header>
     <h1>📜 Правила сообщества</h1>
+    <p>Выберите интересующий вас раздел</p>
+</header>
 
-    <p class="subtitle">
-        Пожалуйста, ознакомьтесь с правилами перед общением.
+<!-- КНОПКИ -->
+
+<div class="buttons">
+
+    <button class="tab-button active"
+    onclick="showTab('communication', this)">
+        💬 Общение и поведение
+    </button>
+
+    <button class="tab-button"
+    onclick="showTab('content18', this)">
+        🔞 Контент 18+/21+
+    </button>
+
+    <button class="tab-button"
+    onclick="showTab('spam', this)">
+        🚫 Спам
+    </button>
+
+</div>
+
+<!-- РАЗДЕЛ 1 -->
+
+<div class="content active" id="communication">
+
+    <h2>I. Общение и поведение</h2>
+
+    <h3>1.1. Оскорбления</h3>
+
+    <p>
+        За некоторые нарушения можно получить снисхождение,
+        но это не значит, что нужно злоупотреблять терпением администрации.
+        Оскорбления, даже в шутку, могут быть наказуемы.
     </p>
 
-    <div class="rule">
+    <p>
+        Оскорбления внешности, пола, возраста, родителей
+        и другие подобные выпады наказываются варном
+        и мутом на 30 минут.
+    </p>
 
-        <h2>I. Общение и поведение</h2>
+    <p>
+        Шутливые подколы и дружеские перепалки допускаются,
+        если в них нет настоящей агрессии.
+    </p>
 
-        <h3>1.1. Оскорбления</h3>
+    <h3>1.2. Ссоры и конфликты</h3>
 
-        <p>
-            За некоторые нарушения можно получить снисхождение,
-            но это не значит, что нужно злоупотреблять терпением администрации.
-            Оскорбления, даже в шутку, могут быть наказуемы.
-        </p>
+    <p>
+        При первом конфликте участники получают варн и мут
+        на несколько часов. Если ситуация повторяется,
+        оба участника могут получить бан.
+        Исключение — случаи, когда один из участников
+        явно провоцирует другого на конфликт.
+    </p>
 
-        <p>
-            Оскорбления внешности, пола, возраста, родителей
-            и другие подобные выпады наказываются варном
-            и мутом на 30 минут.
-        </p>
+</div>
 
-        <p>
-            Шутливые подколы и дружеские перепалки допускаются,
-            если в них нет настоящей агрессии.
-        </p>
+<!-- РАЗДЕЛ 2 -->
 
-        <h3>1.2. Ссоры и конфликты</h3>
+<div class="content" id="content18">
 
-        <p>
-            При первом конфликте участники получают варн и мут
-            на несколько часов. Если ситуация повторяется,
-            оба участника могут получить бан.
-            Исключение — случаи, когда один из участников
-            явно провоцирует другого на конфликт.
-        </p>
+    <h2>II. Контент 18+/21+</h2>
 
-    </div>
+    <p>
+        Ничего страшного, если речь идёт о простой обнажёнке.
+        Однако публикация видео, GIF, стикеров или изображений
+        с сексуальными сценами, расчленением и убийствами запрещена.
+    </p>
 
-    <div class="rule">
+    <p>
+        За первое нарушение предусмотрен мут на 10–20 минут.
+        В случае повторной публикации подобного контента
+        выдаётся мут на 24 часа.
+    </p>
 
-        <h2>II. Контент 18+/21+</h2>
+</div>
 
-        <p>
-            Ничего страшного, если речь идёт о простой обнажёнке.
-            Однако публикация видео, GIF, стикеров или изображений
-            с сексуальными сценами, расчленением и убийствами запрещена.
-        </p>
+<!-- РАЗДЕЛ 3 -->
 
-        <p>
-            За первое нарушение предусмотрен мут на 10–20 минут.
-            В случае повторной публикации подобного контента
-            выдаётся мут на 24 часа.
-        </p>
+<div class="content" id="spam">
 
-    </div>
+    <h2>III. Спам</h2>
 
-    <div class="rule">
+    <p>
+        Более четырёх одинаковых или практически одинаковых
+        материалов подряд (включительно) рассматриваются как спам.
+    </p>
 
-        <h2>III. Спам</h2>
+    <p>
+        Также не стоит злоупотреблять использованием ботов
+        и засыпать их бессмысленными запросами.
+    </p>
 
-        <p>
-            Более четырёх одинаковых или практически одинаковых
-            материалов подряд (включительно) рассматриваются как спам.
-        </p>
+</div>
 
-        <p>
-            Также не стоит злоупотреблять использованием ботов
-            и засыпать их бессмысленными запросами.
-        </p>
+<!-- ПРЕДУПРЕЖДЕНИЕ -->
 
-    </div>
+<div class="warning">
+    ⚠ Даже если вы являетесь администраторами этой группы,
+    это не даёт вам никаких привилегий.
+    <strong>Правила одинаковы для всех.</strong>
+</div>
 
-    <div class="warning">
-        ⚠ Даже если вы являетесь администраторами этой группы,
-        это не даёт вам никаких привилегий.
-        <strong>Правила одинаковы для всех.</strong>
-    </div>
+<div class="date">
+    Дата написания: 28.11.2026
+</div>
 
-    <div class="date">
-        Дата написания: 28.11.2026
-    </div>
+</div>
 
-</section>
+<script>
+
+function showTab(tabId, button) {
+
+    document.querySelectorAll('.content').forEach(function(tab) {
+        tab.classList.remove('active');
+    });
+
+    document.querySelectorAll('.tab-button').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+
+    button.classList.add('active');
+
+}
+
+</script>
 
 </body>
 </html>
