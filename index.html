@@ -64,7 +64,7 @@
             color: white;
         }
 
-        /* Синяя вкладка администратора */
+        /* Синяя кнопка администратора */
         .admin-button {
             background: #12365a;
             border-color: #1677d2;
@@ -81,11 +81,17 @@
             color: white;
         }
 
+        /* Шуточная надпись на кнопке */
         .button-joke {
             display: block;
             margin-top: 4px;
             font-size: 10px;
-            color: #a9c8e8;
+            color: #173b5d;
+            transition: color 0.2s ease;
+        }
+
+        .admin-button.active .button-joke {
+            color: #c5e5ff;
         }
 
         .content {
@@ -205,7 +211,7 @@
         </button>
 
         <button class="tab-button admin-button" onclick="showTab('admin', this)">
-            ⚡ Как стать админом?
+            👨‍🔧 Как стать админом?
             <small class="button-joke">
                 <s>Как потерять личную жизнь?</s>
             </small>
@@ -372,7 +378,7 @@
     <!-- КАК СТАТЬ АДМИНОМ -->
     <div id="admin" class="content admin-content">
 
-        <h2>⚡ Как стать админом?</h2>
+        <h2>👨‍🔧 Как стать админом?</h2>
 
         <h3>1.</h3>
         <p>Минимум 1 неделя с момента захода в чат.</p>
