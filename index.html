@@ -65,6 +65,17 @@
             color: white;
         }
 
+        /* Синяя кнопка для будущих администраторов */
+        .tab-button.admin-button.active {
+            background: #1677d2;
+            border-color: #1677d2;
+            color: white;
+        }
+
+        .tab-button.admin-button:hover {
+            background: #174b7a;
+        }
+
         .content {
             display: none;
             padding: 25px;
@@ -103,6 +114,27 @@
 
         p {
             color: #d4d5e0;
+        }
+
+        .admin-content h2 {
+            color: #55aaff;
+        }
+
+        .admin-content h3 {
+            color: #8bc5ff;
+        }
+
+        .admin-content p {
+            color: #d4e8ff;
+        }
+
+        .joke {
+            display: block;
+            text-align: center;
+            color: #777f91;
+            font-size: 11px;
+            margin-top: -8px;
+            margin-bottom: 22px;
         }
 
         .warning {
@@ -166,6 +198,10 @@
 
         <button class="tab-button" onclick="showTab('appeal', this)">
             📩 Апелляция
+        </button>
+
+        <button class="tab-button admin-button" onclick="showTab('admin', this)">
+            ⚡ Как стать админом?
         </button>
     </div>
 
@@ -311,6 +347,24 @@
             Решение по каждой апелляции принимается администрацией
             отдельно. Подача апелляции не гарантирует отмену наказания.
         </p>
+    </div>
+
+    <div id="admin" class="content admin-content">
+        <h2>⚡ Как стать админом?</h2>
+
+        <small class="joke"><s>Как потерять личную жизнь?</s></small>
+
+        <h3>1.</h3>
+        <p>Минимум 1 неделя с момента захода в чат.</p>
+
+        <h3>2.</h3>
+        <p>На этом всё ⚡</p>
+
+        <h3>3.</h3>
+        <p>На этом всё ⚡</p>
+
+        <h3>4.</h3>
+        <p>На этом всё ⚡</p>
     </div>
 
     <div class="warning">
