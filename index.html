@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Правило Сада Шелкопрядов 🎻</title>
+  <title>Правила Сада Шелкопрядов 🎻</title>
 
   <!-- Google Tag Manager -->
   <script>
@@ -15,173 +15,221 @@
   </script>
   <!-- End Google Tag Manager -->
 
+  <script>
+    /* Apply saved theme before first paint (no flash) */
+    (function () {
+      try { if (localStorage.getItem('sg-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+    })();
+  </script>
+
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #10111a; --text: #f0f0f5; --muted: #999bad; --faint: #77798b; --body: #d4d5e0;
+      --card: #1b1d29; --card-hover: #292c3d; --border: #343647; --border-soft: #303244;
+      --accent: #6855d9; --accent-text: #fff; --h2: #b7aaff; --h3: #d2caff;
+      --adm-bg: #12365a; --adm-hover: #174b7a; --adm-border: #1677d2; --adm-text: #d4e8ff;
+      --adm-h2: #55aaff; --adm-h3: #8bc5ff; --adm-active: #1677d2;
+      --warn-bg: #30271c; --warn-border: #715a35; --warn-text: #e8c98d;
+      --hl: rgba(104, 85, 217, .35); --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      --radius: 12px;
+      --snow-rgb: 255, 255, 255; --clock: #9fa3d8; --clock-op: .16; --clock-glow: rgba(104, 85, 217, .35);
     }
+    :root[data-theme="light"] {
+      --bg: #f3f1f8; --text: #23233a; --muted: #686a82; --faint: #7d7f94; --body: #34364c;
+      --card: #ffffff; --card-hover: #ebe8f6; --border: #d3d0e3; --border-soft: #dcd9ea;
+      --accent: #6855d9; --accent-text: #fff; --h2: #5a45c8; --h3: #6a58bd;
+      --adm-bg: #e3effb; --adm-hover: #d1e5f7; --adm-border: #8fbbe6; --adm-text: #164a78;
+      --adm-h2: #1566b3; --adm-h3: #2a78c0; --adm-active: #1677d2;
+      --warn-bg: #fbf2e1; --warn-border: #dcc08a; --warn-text: #7a5a1c;
+      --hl: rgba(255, 196, 0, .4); --shadow: 0 8px 24px rgba(60, 50, 110, .15);
+      --snow-rgb: 120, 130, 200; --clock: #7a70b8; --clock-op: .2; --clock-glow: rgba(140, 125, 210, .25);
+    }
+
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
 
     body {
-      margin: 0;
-      padding: 40px 20px;
-      background: #10111a;
-      color: #f0f0f5;
-      font-family: Arial, sans-serif;
+      margin: 0; padding: 40px 20px;
+      background: var(--bg); color: var(--text);
+      font-family: Arial, sans-serif; line-height: 1.5;
+      overflow-x: hidden;
+      transition: background .3s ease, color .3s ease;
+    }
+    body, .tab-button, .content, .warning, .search-box, .results, .theme-toggle {
+      transition: background-color .3s ease, color .3s ease, border-color .3s ease;
     }
 
-    .container {
-      max-width: 850px;
-      margin: 0 auto;
+    .container { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .topbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; min-height: 40px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--card); color: var(--body);
+      font-size: 13px; cursor: pointer;
+    }
+    .theme-toggle:hover { background: var(--card-hover); }
+
+    h1 { text-align: center; font-size: 32px; margin: 0 0 10px; padding-top: .45em; line-height: 1.25; }
+    .hat-letter { position: relative; display: inline-block; }
+    .santa-hat {
+      position: absolute; left: -.17em; top: -.43em; width: .95em; height: .72em;
+      transform: rotate(-9deg); overflow: visible; pointer-events: none;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
+    }
+    .snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .toggle-icon { transition: opacity .2s; }
+    .theme-toggle[aria-pressed="false"] .toggle-icon { opacity: .4; }
+    .subtitle { text-align: center; color: var(--muted); margin: 0 0 22px; }
+
+    /* Search */
+    .search-wrap { position: relative; max-width: 620px; margin: 0 auto 16px; }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 8px 0 14px; min-height: 46px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input {
+      flex: 1; min-width: 0; padding: 12px 0;
+      background: transparent; border: 0; outline: 0;
+      color: var(--text); font-size: 16px; font-family: inherit;
+    }
+    .search-box input::placeholder { color: var(--faint); }
+    .search-clear {
+      display: none; width: 32px; height: 32px; flex: none;
+      border: 0; border-radius: 8px; background: transparent;
+      color: var(--muted); font-size: 18px; cursor: pointer;
+    }
+    .search-clear:hover { background: var(--card-hover); color: var(--text); }
+    .search-box.has-text .search-clear { display: block; }
+
+    .results {
+      display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20;
+      max-height: min(55vh, 420px); overflow-y: auto; overflow-x: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .results.open { display: block; }
+    .result {
+      display: block; width: 100%; text-align: left;
+      padding: 10px 14px; border: 0; border-bottom: 1px solid var(--border-soft);
+      background: transparent; color: var(--body); font-family: inherit; cursor: pointer;
+    }
+    .result:last-child { border-bottom: 0; }
+    .result:hover, .result:focus-visible { background: var(--card-hover); outline: 0; }
+    .result-section { display: block; font-size: 12px; color: var(--h2); margin-bottom: 2px; }
+    .result-text { display: block; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+    .result-text mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .no-results { padding: 14px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* Ambient background clocks */
+    .bg-clocks {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; user-select: none; overflow: hidden;
+    }
+    .bgc {
+      position: absolute; display: flex; flex-direction: column; gap: 2px;
+      color: var(--clock); opacity: var(--clock-op);
+      text-shadow: 0 0 22px var(--clock-glow), 0 2px 14px var(--clock-glow);
+      white-space: nowrap; transition: color .3s ease, opacity .3s ease;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .bgc-city { font-size: 11px; letter-spacing: .32em; font-weight: 400; }
+    .bgc-time {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 200; font-size: calc(var(--s, 1) * 40px); letter-spacing: .06em;
+      line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .bgc.r { align-items: flex-end; text-align: right; }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+    .c1 { top: 5%;  left: 2.5%;  --s: 1.25; animation-delay: -2s; }
+    .c2 { top: 31%; right: 2%;   --s: .9;   animation-delay: -6s; }
+    .c3 { top: 56%; left: 1.5%;  --s: 1;    animation-delay: -9s; }
+    .c4 { bottom: 6%; right: 3%; --s: 1.35; animation-delay: -4s; }
+    .c5 { top: 4%;  right: 4%;   --s: .8;   animation-delay: -12s; }
+    .c6 { bottom: 5%; left: 4%;  --s: 1.1;  animation-delay: -7s; }
+    .c7 { bottom: 31%; right: 1.5%; --s: .85; animation-delay: -10s; }
+    .c8 { top: 32%; left: 2%;    --s: .9;   animation-delay: -1s; }
+    @media (max-width: 1100px) { .bgc-time { font-size: calc(var(--s, 1) * 30px); } }
+    @media (max-width: 700px) {
+      .bgc { opacity: calc(var(--clock-op) * .7); }
+      .bgc-city { font-size: 9px; letter-spacing: .24em; }
+      .bgc-time { font-size: calc(var(--s, 1) * 20px); }
+      .c3, .c5, .c7, .c8 { display: none; }
+      .c1 { top: 1.5%; left: 3%; } .c2 { top: 1.5%; right: 3%; }
+      .c6 { bottom: 1.5%; left: 3%; } .c4 { bottom: 1.5%; right: 3%; }
     }
 
-    h1 {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #999bad;
-      margin-bottom: 30px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
-
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 26px; }
     .tab-button {
-      display: inline-block;
-      padding: 12px 18px;
-      border: 1px solid #343647;
-      border-radius: 10px;
-      background: #1b1d29;
-      color: #dcddeb;
-      cursor: pointer;
-      font-size: 14px;
-      text-align: center;
-      transition: 0.2s;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 54px; padding: 14px 24px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--card); color: var(--body);
+      cursor: pointer; font-size: 16px; font-family: inherit; text-align: center;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+      transition: background-color .2s, border-color .2s, color .2s, transform .2s;
     }
-
-    .tab-button:hover {
-      background: #292c3d;
-    }
-
-    .tab-button.active {
-      background: #6855d9;
-      border-color: #6855d9;
-      color: white;
-    }
-
-    .admin-button {
-      background: #12365a;
-      border-color: #1677d2;
-      color: #d4e8ff;
-    }
-
-    .admin-button:hover {
-      background: #174b7a;
-    }
-
-    .admin-button.active {
-      background: #1677d2;
-      border-color: #1677d2;
-      color: white;
-    }
+    .tab-button:hover { background: var(--card-hover); transform: translateY(-2px); }
+    .tab-button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .admin-button { background: var(--adm-bg); border-color: var(--adm-border); color: var(--adm-text); }
+    .admin-button:hover { background: var(--adm-hover); }
+    .admin-button.active { background: var(--adm-active); border-color: var(--adm-active); color: #fff; }
+    .tab-button:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .content {
-      display: none;
-      padding: 25px;
-      background: #1b1d29;
-      border: 1px solid #303244;
-      border-radius: 14px;
-      line-height: 1.7;
-      animation: appear 0.25s ease;
+      display: none; padding: 28px;
+      background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--border-soft); border-radius: 14px;
+      line-height: 1.7; overflow-wrap: anywhere;
     }
+    .content.active { display: block; animation: appear .3s ease; }
+    @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    .content.active {
-      display: block;
-    }
+    h2 { margin-top: 0; color: var(--h2); }
+    h3 { color: var(--h3); margin-bottom: 5px; }
+    p { color: var(--body); }
+    .admin-content h2 { color: var(--adm-h2); }
+    .admin-content h3 { color: var(--adm-h3); }
+    .admin-content p { color: var(--adm-text); }
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    h2 {
-      margin-top: 0;
-      color: #b7aaff;
-    }
-
-    h3 {
-      color: #d2caff;
-      margin-bottom: 5px;
-    }
-
-    p {
-      color: #d4d5e0;
-    }
-
-    .admin-content h2 {
-      color: #55aaff;
-    }
-
-    .admin-content h3 {
-      color: #8bc5ff;
-    }
-
-    .admin-content p {
-      color: #d4e8ff;
-    }
+    .hl { background: var(--hl); border-radius: 6px; box-shadow: 0 0 0 6px var(--hl); animation: pulse 2.6s ease forwards; }
+    @keyframes pulse { 0%, 70% { background: var(--hl); box-shadow: 0 0 0 6px var(--hl); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 
     .warning {
-      margin-top: 18px;
-      padding: 13px 16px;
-      background: #30271c;
-      border: 1px solid #715a35;
-      border-radius: 10px;
-      color: #e8c98d;
-      text-align: center;
-      line-height: 1.6;
-      font-size: 13px;
+      margin-top: 18px; padding: 13px 16px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px;
+      color: var(--warn-text); text-align: center; line-height: 1.6; font-size: 13px;
     }
-
-    .date {
-      text-align: center;
-      color: #77798b;
-      font-size: 13px;
-      margin-top: 25px;
+    .countdown { margin-top: 24px; text-align: center; }
+    .cd-title { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    .cd-grid { display: flex; justify-content: center; gap: 10px; }
+    .cd-unit {
+      display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 10px 8px;
+      border: 1px solid var(--border-soft); border-radius: var(--radius);
+      background: color-mix(in srgb, var(--card) 70%, transparent);
+      transition: background-color .3s ease, border-color .3s ease;
     }
+    .cd-num { font-size: 28px; font-weight: 300; color: var(--h2); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .cd-label { font-size: 11px; color: var(--faint); }
+    @media (max-width: 600px) {
+      .cd-grid { gap: 6px; }
+      .cd-unit { min-width: 0; flex: 1; max-width: 80px; padding: 8px 4px; }
+      .cd-num { font-size: 22px; }
+    }
+    .date { text-align: center; color: var(--faint); font-size: 13px; margin-top: 25px; }
 
     @media (max-width: 600px) {
-      body {
-        padding: 25px 12px;
-      }
-
-      h1 {
-        font-size: 25px;
-      }
-
-      .content {
-        padding: 18px;
-      }
-
-      .tab-button {
-        width: 100%;
-      }
+      body { padding: 18px 12px; }
+      h1 { font-size: 24px; }
+      .content { padding: 18px; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tab-button { min-height: 46px; padding: 8px 10px; font-size: 13px; line-height: 1.25; }
     }
+    @media (max-width: 360px) { h1 { font-size: 21px; } .tab-button { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 
@@ -198,10 +246,34 @@
   </noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  <!-- Ambient world clocks (background layer) -->
+  <div class="bg-clocks" id="bgClocks" aria-hidden="true"></div>
+
+  <!-- Snowfall layer -->
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
   <div class="container">
 
-    <h1>Правило Сада Шелкопрядов 🎻</h1>
+    <div class="topbar">
+      <button type="button" class="theme-toggle" id="snowToggle" aria-pressed="true" aria-label="Включить или выключить снег">
+        <span class="toggle-icon" aria-hidden="true">❄️</span><span id="snowLabel">Снег: вкл</span>
+      </button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span id="themeIcon">☀️</span><span id="themeLabel">Светлая тема</span>
+      </button>
+    </div>
+
+    <h1><span class="hat-letter">П<svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M7 38 C9 18 24 7 41 9 C50 10 55 13 58 18 C60 26 59 32 57 38 Z" fill="#d42a3c"/><path d="M41 9 C50 10 55 13 58 18 C60 26 59 32 57 38 L48 38 C51 26 48 14 41 9 Z" fill="#a81d2e" opacity=".5"/><rect x="2" y="33" width="60" height="12" rx="6" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="58" cy="17" r="6.5" fill="#fff" stroke="rgba(0,0,0,.18)"/></svg></span>равила Сада Шелкопрядов 🎻</h1>
     <p class="subtitle">Выберите интересующий вас раздел</p>
+
+    <div class="search-wrap">
+      <div class="search-box" id="searchBox">
+        <span aria-hidden="true">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск по правилам…" autocomplete="off" aria-label="Поиск по правилам">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Очистить поиск">✕</button>
+      </div>
+      <div class="results" id="searchResults"></div>
+    </div>
 
     <div class="tabs">
 
@@ -211,13 +283,8 @@
       </button>
 
       <button type="button" class="tab-button"
-        onclick="showTab('rules2', this)">
-        🔞 Контент 18+/21+
-      </button>
-
-      <button type="button" class="tab-button"
-        onclick="showTab('rules3', this)">
-        🚫 Реклама и спам
+        onclick="showTab('forbidden', this)">
+        🚫 Запрещённый контент
       </button>
 
       <button type="button" class="tab-button"
@@ -266,23 +333,18 @@
 
     </div>
 
-    <!-- II. КОНТЕНТ 18+/21+ -->
-    <div id="rules2" class="content">
+    <!-- II. ЗАПРЕЩЁННЫЙ КОНТЕНТ (объединены "Контент 18+/21+" и "Реклама и спам") -->
+    <div id="forbidden" class="content">
 
-      <h2>II. Контент 18+/21+</h2>
+      <h2>II. Запрещённый контент</h2>
+
+      <h3>2.1 Контент 18+/21+</h3>
 
       <p>Запрещено публиковать видео, GIF, стикеры и изображения с сексуальными сценами, расчленением и убийствами.</p>
 
       <p>За первое нарушение предусмотрен мут на 10–20 минут. При повторной публикации подобного контента выдаётся мут на 24 часа.</p>
 
-    </div>
-
-    <!-- III. РЕКЛАМА И СПАМ -->
-    <div id="rules3" class="content">
-
-      <h2>III. Реклама и спам</h2>
-
-      <h3>3.1 Реклама и пиар</h3>
+      <h3>2.2 Реклама и пиар</h3>
 
       <p>Запрещено публиковать ссылки на сторонние Telegram-каналы, чаты, ботов, реферальные ссылки и сомнительные сайты без предварительного согласования с ВЛД или СОВЛД.</p>
 
@@ -290,7 +352,7 @@
 
       <p>За пиар и рекламу выдаётся предупреждение (варн).</p>
 
-      <h3>3.2 Спам и флуд</h3>
+      <h3>2.3 Спам и флуд</h3>
 
       <p>Четыре и более одинаковых или практически одинаковых сообщений или материалов подряд считаются спамом.</p>
 
@@ -298,10 +360,10 @@
 
     </div>
 
-    <!-- IV. ОБХОД НАКАЗАНИЙ -->
+    <!-- III. ОБХОД НАКАЗАНИЙ -->
     <div id="bypass" class="content">
 
-      <h2>IV. Обход наказаний</h2>
+      <h2>III. Обход наказаний</h2>
 
       <p>Запрещено использовать вторые аккаунты (твинки) для обхода действующего мута или бана, а также чтобы продолжить конфликт или нарушения с другого профиля.</p>
 
@@ -309,10 +371,10 @@
 
     </div>
 
-    <!-- V. АПЕЛЛЯЦИЯ -->
+    <!-- IV. АПЕЛЛЯЦИЯ -->
     <div id="appeal" class="content">
 
-      <h2>📩 V. Апелляция</h2>
+      <h2>📩 IV. Апелляция</h2>
 
       <p>Не стоит спорить с администратором в общем чате и пытаться доказать свою правоту на публику — это может привести к дополнительному наказанию. Если вы не согласны с решением, воспользуйтесь подачей апелляции.</p>
 
@@ -342,7 +404,7 @@
 
     </div>
 
-    <!-- VI. КАК СТАТЬ АДМИНОМ -->
+    <!-- V. КАК СТАТЬ АДМИНОМ -->
     <div id="admin" class="content admin-content">
 
       <h2>👷‍♂️ Как стать админом?</h2>
@@ -351,13 +413,7 @@
       <p>Не менее одной недели нахождения в чате.</p>
 
       <h3>2.</h3>
-      <p>На этом всё ⚡</p>
-
-      <h3>3.</h3>
-      <p>На этом всё ⚡</p>
-
-      <h3>4.</h3>
-      <p>На этом всё ⚡</p>
+      <p>Знание правил сообщества (обязательно).</p>
 
       <p>Если вы выполнили все перечисленные требования, можете написать владельцу (ВЛД) или совладельцу (СОВЛД) в личные сообщения. После рассмотрения вашей кандидатуры вас могут назначить администратором.</p>
 
@@ -367,34 +423,248 @@
       Если вы являетесь администратором и нарушили правила, вас снимут с должности, а затем так же, как и всем, выдадут наказание (админка к вам не вернётся). Однако вы можете подать апелляцию на возврат прав администратора, и, возможно, вам их вернут.
     </div>
 
+    <div class="countdown" id="countdown">
+      <div class="cd-title">🎄 До Нового <span id="cdYear">2027</span> года осталось</div>
+      <div class="cd-grid">
+        <div class="cd-unit"><span class="cd-num" id="cdD">0</span><span class="cd-label" id="cdDL">дней</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-label" id="cdHL">часов</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-label" id="cdML">минут</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-label" id="cdSL">секунд</span></div>
+      </div>
+    </div>
+
     <div class="date">
-      Последнее обновление: 30.11.2026
+      Последнее обновление: 16.12.2026
     </div>
 
   </div>
 
   <script>
+    /* ---------- Tabs ---------- */
     function showTab(tabId, button) {
+      document.querySelectorAll('.content').forEach(function (c) { c.classList.remove('active'); });
+      document.querySelectorAll('.tab-button').forEach(function (b) { b.classList.remove('active'); });
+      var selected = document.getElementById(tabId);
+      if (selected) {
+        selected.classList.add('active');
+        if (!button) {
+          var m = document.querySelector('.tab-button[onclick*="\'' + tabId + '\'"]');
+          button = m;
+        }
+        if (button) button.classList.add('active');
+      }
+    }
 
-      const contents = document.querySelectorAll('.content');
-      const buttons = document.querySelectorAll('.tab-button');
-
-      contents.forEach(function(content) {
-        content.classList.remove('active');
+    /* ---------- Theme ---------- */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      function render() {
+        var light = root.getAttribute('data-theme') === 'light';
+        document.getElementById('themeIcon').textContent = light ? '🌙' : '☀️';
+        document.getElementById('themeLabel').textContent = light ? 'Тёмная тема' : 'Светлая тема';
+      }
+      btn.addEventListener('click', function () {
+        var light = root.getAttribute('data-theme') === 'light';
+        if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('sg-theme', light ? 'dark' : 'light'); } catch (e) {}
+        render();
       });
+      render();
+    })();
 
-      buttons.forEach(function(btn) {
-        btn.classList.remove('active');
+    /* ---------- Ambient world clocks ---------- */
+    (function () {
+      var zones = [
+        ['MOSCOW', 'Europe/Moscow', 'c1', 0], ['KYIV', 'Europe/Kyiv', 'c2', 1],
+        ['LONDON', 'Europe/London', 'c3', 0], ['NEW YORK', 'America/New_York', 'c4', 1],
+        ['TOKYO', 'Asia/Tokyo', 'c5', 1], ['DUBAI', 'Asia/Dubai', 'c6', 0],
+        ['SYDNEY', 'Australia/Sydney', 'c7', 1], ['SAO PAULO', 'America/Sao_Paulo', 'c8', 0]
+      ];
+      var layer = document.getElementById('bgClocks');
+      var items = zones.map(function (z) {
+        var el = document.createElement('div');
+        el.className = 'bgc ' + z[2] + (z[3] ? ' r' : '');
+        el.innerHTML = '<span class="bgc-city"></span><span class="bgc-time">--:--:--</span>';
+        el.firstChild.textContent = z[0];
+        layer.appendChild(el);
+        var fmt = null;
+        try {
+          fmt = new Intl.DateTimeFormat('en-GB', { timeZone: z[1], hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+        } catch (e) {}
+        return { time: el.lastChild, fmt: fmt };
       });
+      function tick() {
+        var now = new Date();
+        items.forEach(function (i) { if (i.fmt) i.time.textContent = i.fmt.format(now); });
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
 
-      const selectedContent = document.getElementById(tabId);
+    /* ---------- Snowfall ---------- */
+    (function () {
+      var cv = document.getElementById('snowCanvas');
+      var ctx = cv.getContext('2d');
+      var btn = document.getElementById('snowToggle');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var saved = null;
+      try { saved = localStorage.getItem('sg-snow'); } catch (e) {}
+      var enabled = saved === 'on' ? true : saved === 'off' ? false : !reduce.matches;
+      var flakes = [], w = 0, h = 0, raf = 0, last = 0, rgb = '255,255,255';
 
-      if (selectedContent) {
-        selectedContent.classList.add('active');
-        button.classList.add('active');
+      function readColor() {
+        var v = getComputedStyle(document.documentElement).getPropertyValue('--snow-rgb');
+        rgb = (v || '255,255,255').trim();
+      }
+      function make(init) {
+        var r = Math.random() * 2.2 + .8;
+        return { x: Math.random() * w, y: init ? Math.random() * h : -8, r: r,
+          vy: r * 13 + Math.random() * 12, ph: Math.random() * 6.28,
+          sf: Math.random() * .8 + .3, sa: Math.random() * 14 + 6,
+          dr: Math.random() * 6 - 3, o: Math.random() * .4 + .3 };
+      }
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = Math.round(Math.min(110, Math.max(28, w / 12)));
+        while (flakes.length < n) flakes.push(make(true));
+        flakes.length = n;
+      }
+      function frame(t) {
+        var dt = last ? Math.min((t - last) / 1000, .05) : .016;
+        last = t;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.vy * dt;
+          f.x += (Math.sin(t / 1000 * f.sf + f.ph) * f.sa + f.dr) * dt;
+          if (f.y > h + 8) { flakes[i] = f = make(false); }
+          if (f.x < -8) f.x = w + 8; else if (f.x > w + 8) f.x = -8;
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(' + rgb + ',' + f.o + ')';
+          ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      function start() { if (!raf && enabled && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+      function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); }
+      function render() {
+        btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        document.getElementById('snowLabel').textContent = enabled ? 'Снег: вкл' : 'Снег: выкл';
       }
 
-    }
+      btn.addEventListener('click', function () {
+        enabled = !enabled;
+        try { localStorage.setItem('sg-snow', enabled ? 'on' : 'off'); } catch (e) {}
+        render();
+        if (enabled) start(); else stop();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } } else start();
+      });
+      var rt;
+      window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
+      new MutationObserver(readColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      readColor(); resize(); render(); start();
+    })();
+
+    /* ---------- New Year countdown ---------- */
+    (function () {
+      function plural(n, a, b, c) {
+        var m = n % 100, d = n % 10;
+        if (m > 10 && m < 15) return c;
+        return d === 1 ? a : (d > 1 && d < 5) ? b : c;
+      }
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      var el = {};
+      ['D', 'H', 'M', 'S', 'DL', 'HL', 'ML', 'SL'].forEach(function (k) { el[k] = document.getElementById('cd' + k); });
+      var yearEl = document.getElementById('cdYear');
+      function tick() {
+        var now = new Date();
+        var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+        var left = Math.max(0, Math.floor((target - now) / 1000));
+        var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
+            m = Math.floor(left % 3600 / 60), sec = left % 60;
+        yearEl.textContent = target.getFullYear();
+        el.D.textContent = d; el.H.textContent = pad(h); el.M.textContent = pad(m); el.S.textContent = pad(sec);
+        el.DL.textContent = plural(d, 'день', 'дня', 'дней');
+        el.HL.textContent = plural(h, 'час', 'часа', 'часов');
+        el.ML.textContent = plural(m, 'минута', 'минуты', 'минут');
+        el.SL.textContent = plural(sec, 'секунда', 'секунды', 'секунд');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* ---------- Search ---------- */
+    (function () {
+      var input = document.getElementById('searchInput');
+      var box = document.getElementById('searchBox');
+      var clear = document.getElementById('searchClear');
+      var out = document.getElementById('searchResults');
+      var SEL = 'h2, h3, p';
+      var index = [];
+
+      document.querySelectorAll('.content').forEach(function (sec) {
+        var title = sec.querySelector('h2').textContent.trim();
+        sec.querySelectorAll(SEL).forEach(function (el) {
+          var text = el.textContent.replace(/\s+/g, ' ').trim();
+          if (text) index.push({ el: el, sec: sec.id, title: title, text: text, low: text.toLowerCase() });
+        });
+      });
+
+      function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+      function preview(text, pos, len) {
+        var start = Math.max(0, pos - 40), end = Math.min(text.length, pos + len + 80);
+        var before = text.slice(start, pos), hit = text.slice(pos, pos + len), after = text.slice(pos + len, end);
+        return (start > 0 ? '…' : '') + esc(before) + '<mark>' + esc(hit) + '</mark>' + esc(after) + (end < text.length ? '…' : '');
+      }
+
+      function close() { out.classList.remove('open'); out.innerHTML = ''; }
+
+      function run() {
+        var q = input.value.trim().toLowerCase();
+        box.classList.toggle('has-text', input.value.length > 0);
+        if (!q) { close(); return; }
+        var found = index.filter(function (i) { return i.low.indexOf(q) !== -1; });
+        out.innerHTML = '';
+        if (!found.length) {
+          out.innerHTML = '<div class="no-results">Ничего не найдено 🔍<br>Попробуйте изменить запрос.</div>';
+        } else {
+          found.slice(0, 30).forEach(function (r) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'result';
+            b.innerHTML = '<span class="result-section">' + esc(r.title) + '</span><span class="result-text">' + preview(r.text, r.low.indexOf(q), q.length) + '</span>';
+            b.addEventListener('click', function () { go(r); });
+            out.appendChild(b);
+          });
+        }
+        out.classList.add('open');
+      }
+
+      function go(r) {
+        showTab(r.sec);
+        close();
+        r.el.classList.remove('hl');
+        void r.el.offsetWidth;
+        r.el.classList.add('hl');
+        r.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { r.el.classList.remove('hl'); }, 2700);
+      }
+
+      input.addEventListener('input', run);
+      input.addEventListener('focus', function () { if (input.value.trim()) run(); });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      clear.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.search-wrap')) close(); });
+    })();
   </script>
 
 </body>
