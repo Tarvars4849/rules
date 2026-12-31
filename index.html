@@ -204,6 +204,40 @@
       color: var(--warn-text); text-align: center; line-height: 1.6; font-size: 13px;
     }
     .countdown { margin-top: 24px; text-align: center; }
+    .countdown.celebrating .cd-title { visibility: hidden; }
+    .cd-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
+    .cd-mode {
+      min-height: 34px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px;
+      background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .cd-mode:hover { background: var(--card-hover); }
+    .cd-mode.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .cd-box { position: relative; }
+    .cd-box.celebrate .cd-grid { opacity: .12; }
+    .cd-overlay {
+      display: none; position: absolute; inset: -4px; z-index: 2;
+      flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      border: 1px solid var(--accent); border-radius: var(--radius);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+    }
+    .cd-box.celebrate .cd-overlay { display: flex; animation: appear .5s ease; }
+    .cd-hny { font-size: 26px; font-weight: 600; color: var(--h2); }
+    .cd-hny-sub { font-size: 13px; color: var(--muted); }
+    .ny-map { margin-top: 18px; }
+    .ny-bands { display: flex; gap: 2px; margin-bottom: 18px; }
+    .ny-band {
+      position: relative; flex: 1; height: 30px; border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      background: color-mix(in srgb, var(--card) 60%, transparent);
+      transition: background-color .4s ease, border-color .4s ease;
+    }
+    .ny-band.on { background: color-mix(in srgb, var(--accent) 65%, transparent); border-color: var(--accent); }
+    .ny-band.me { outline: 2px solid var(--h2); outline-offset: 1px; }
+    .ny-lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 9px; color: var(--faint); white-space: nowrap; }
+    .ny-status { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .ny-note { font-size: 11px; color: var(--faint); margin-top: 4px; }
+    @media (max-width: 600px) { .cd-hny { font-size: 20px; } .ny-band { height: 26px; } }
     .cd-title { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
     .cd-grid { display: flex; justify-content: center; gap: 10px; }
     .cd-unit {
@@ -424,17 +458,35 @@
     </div>
 
     <div class="countdown" id="countdown">
-      <div class="cd-title">🎄 До Нового <span id="cdYear">2027</span> года осталось</div>
-      <div class="cd-grid">
-        <div class="cd-unit"><span class="cd-num" id="cdD">0</span><span class="cd-label" id="cdDL">дней</span></div>
-        <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-label" id="cdHL">часов</span></div>
-        <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-label" id="cdML">минут</span></div>
-        <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-label" id="cdSL">секунд</span></div>
+      <div class="cd-title" id="cdTitle">🎄 До Нового <span id="cdYear">2027</span> года осталось</div>
+
+      <div class="cd-modes" role="group" aria-label="Режим отсчёта">
+        <button type="button" class="cd-mode active" data-mode="local" aria-pressed="true">Моё время</button>
+        <button type="button" class="cd-mode" data-mode="last" aria-pressed="false">Последний пояс (UTC−12)</button>
+      </div>
+
+      <div class="cd-box" id="cdBox">
+        <div class="cd-grid">
+          <div class="cd-unit"><span class="cd-num" id="cdD">0</span><span class="cd-label" id="cdDL">дней</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-label" id="cdHL">часов</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-label" id="cdML">минут</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-label" id="cdSL">секунд</span></div>
+        </div>
+        <div class="cd-overlay" aria-live="polite">
+          <div class="cd-hny">🎆 С Новым годом! 🎆</div>
+          <div class="cd-hny-sub" id="cdHnySub"></div>
+        </div>
+      </div>
+
+      <div class="ny-map">
+        <div class="ny-bands" id="nyBands"></div>
+        <div class="ny-status" id="nyStatus"></div>
+        <div class="ny-note">Схема по целым часовым поясам (слева запад, справа восток). Светлые полосы — Новый год уже наступил, рамка — ваш пояс.</div>
       </div>
     </div>
 
     <div class="date">
-      Последнее обновление: 16.12.2026
+      Последнее обновление: 31.12.2026
     </div>
 
   </div>
@@ -573,31 +625,99 @@
       readColor(); resize(); render(); start();
     })();
 
-    /* ---------- New Year countdown ---------- */
+    /* ---------- New Year countdown + timezone map ---------- */
     (function () {
+      var H = 3600000;
+      var PLACES = {
+        14: 'Киритимати', 13: 'Тонга, Самоа', 12: 'Окленд, Фиджи', 11: 'Сидней, Мельбурн', 10: 'Владивосток, Брисбен',
+        9: 'Токио, Сеул', 8: 'Пекин, Сингапур', 7: 'Бангкок, Джакарта', 6: 'Омск, Дакка', 5: 'Екатеринбург, Ташкент',
+        4: 'Дубай, Баку', 3: 'Москва, Стамбул', 2: 'Киев, Каир', 1: 'Берлин, Париж', 0: 'Лондон, Лиссабон',
+        '-1': 'Азорские острова', '-2': 'Южная Георгия', '-3': 'Сан-Паулу, Буэнос-Айрес', '-4': 'Каракас, Сантьяго',
+        '-5': 'Нью-Йорк, Торонто', '-6': 'Чикаго, Мехико', '-7': 'Денвер, Финикс', '-8': 'Лос-Анджелес, Ванкувер',
+        '-9': 'Аляска', '-10': 'Гавайи', '-11': 'Паго-Паго', '-12': 'остров Бейкер'
+      };
       function plural(n, a, b, c) {
         var m = n % 100, d = n % 10;
         if (m > 10 && m < 15) return c;
         return d === 1 ? a : (d > 1 && d < 5) ? b : c;
       }
       function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function lab(o) { return 'UTC' + (o > 0 ? '+' + o : o < 0 ? '\u2212' + (-o) : '\u00B10'); }
+
       var el = {};
       ['D', 'H', 'M', 'S', 'DL', 'HL', 'ML', 'SL'].forEach(function (k) { el[k] = document.getElementById('cd' + k); });
       var yearEl = document.getElementById('cdYear');
-      function tick() {
-        var now = new Date();
-        var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-        var left = Math.max(0, Math.floor((target - now) / 1000));
-        var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
-            m = Math.floor(left % 3600 / 60), sec = left % 60;
-        yearEl.textContent = target.getFullYear();
-        el.D.textContent = d; el.H.textContent = pad(h); el.M.textContent = pad(m); el.S.textContent = pad(sec);
-        el.DL.textContent = plural(d, 'день', 'дня', 'дней');
-        el.HL.textContent = plural(h, 'час', 'часа', 'часов');
-        el.ML.textContent = plural(m, 'минута', 'минуты', 'минут');
-        el.SL.textContent = plural(sec, 'секунда', 'секунды', 'секунд');
+      var box = document.getElementById('cdBox');
+      var wrap = document.getElementById('countdown');
+      var sub = document.getElementById('cdHnySub');
+      var modeBtns = document.querySelectorAll('.cd-mode');
+      var mode = 'local';
+      try { if (localStorage.getItem('sg-cdmode') === 'last') mode = 'last'; } catch (e) {}
+
+      /* map bands: west (-12) on the left, east (+14) on the right */
+      var bandsEl = document.getElementById('nyBands');
+      var me = Math.max(-12, Math.min(14, Math.round(-new Date().getTimezoneOffset() / 60)));
+      var bands = [];
+      for (var o = -12; o <= 14; o++) {
+        var d = document.createElement('div');
+        d.className = 'ny-band' + (o === me ? ' me' : '');
+        d.title = lab(o) + ' — ' + PLACES[o] + (o === me ? ' (ваш пояс)' : '');
+        if (o % 6 === 0) { var l = document.createElement('span'); l.className = 'ny-lbl'; l.textContent = lab(o); d.appendChild(l); }
+        bandsEl.appendChild(d);
+        bands.push({ el: d, o: o, on: false });
       }
-      tick();
+      var statusEl = document.getElementById('nyStatus');
+
+      function moment(y) { return mode === 'last' ? Date.UTC(y, 0, 1, 12) : new Date(y, 0, 1).getTime(); }
+
+      function updateMap(now) {
+        var yc = new Date(now).getUTCFullYear();
+        var yn = now >= Date.UTC(yc, 0, 2, 12) ? yc + 1 : yc;
+        var count = 0, lastO = null;
+        bands.forEach(function (b) {
+          var on = now >= Date.UTC(yn, 0, 1) - b.o * H;
+          if (on) { count++; if (lastO === null || b.o < lastO) lastO = b.o; }
+          if (on !== b.on) { b.on = on; b.el.classList.toggle('on', on); }
+        });
+        if (count === 0) statusEl.textContent = 'Первым Новый год встретит: ' + PLACES[14] + ' (' + lab(14) + ')';
+        else if (count === bands.length) statusEl.textContent = 'Новый год наступил во всех часовых поясах 🎉';
+        else statusEl.textContent = 'Новый год уже наступил в ' + count + ' из ' + bands.length + ' поясов. Последними встретили: ' + PLACES[lastO] + ' (' + lab(lastO) + ')';
+      }
+
+      function tick() {
+        var now = Date.now();
+        var y = mode === 'last' ? new Date(now).getUTCFullYear() : new Date(now).getFullYear();
+        var ny = moment(y);
+        var celebrate = now >= ny && now < ny + 24 * H;
+        var target = celebrate ? ny : (now < ny ? ny : moment(y + 1));
+        var year = mode === 'last' ? new Date(target).getUTCFullYear() : new Date(target).getFullYear();
+        var left = celebrate ? 0 : Math.max(0, Math.floor((target - now) / 1000));
+        var dd = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600),
+            mm = Math.floor(left % 3600 / 60), ss = left % 60;
+        yearEl.textContent = year;
+        el.D.textContent = dd; el.H.textContent = pad(hh); el.M.textContent = pad(mm); el.S.textContent = pad(ss);
+        el.DL.textContent = plural(dd, 'день', 'дня', 'дней');
+        el.HL.textContent = plural(hh, 'час', 'часа', 'часов');
+        el.ML.textContent = plural(mm, 'минута', 'минуты', 'минут');
+        el.SL.textContent = plural(ss, 'секунда', 'секунды', 'секунд');
+        box.classList.toggle('celebrate', celebrate);
+        wrap.classList.toggle('celebrating', celebrate);
+        if (celebrate) sub.textContent = 'Добро пожаловать в ' + year + ' год ✨';
+        updateMap(now);
+      }
+
+      function setMode(m) {
+        mode = m;
+        try { localStorage.setItem('sg-cdmode', m); } catch (e) {}
+        modeBtns.forEach(function (b) {
+          var on = b.getAttribute('data-mode') === m;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        tick();
+      }
+      modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+      setMode(mode);
       setInterval(tick, 1000);
     })();
 
