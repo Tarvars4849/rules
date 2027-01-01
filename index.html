@@ -71,13 +71,7 @@
     }
     .theme-toggle:hover { background: var(--card-hover); }
 
-    h1 { text-align: center; font-size: 32px; margin: 0 0 10px; padding-top: .45em; line-height: 1.25; }
-    .hat-letter { position: relative; display: inline-block; }
-    .santa-hat {
-      position: absolute; left: -.17em; top: -.43em; width: .95em; height: .72em;
-      transform: rotate(-9deg); overflow: visible; pointer-events: none;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
-    }
+    h1 { text-align: center; font-size: 32px; margin: 0 0 10px; line-height: 1.25; }
     .snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .toggle-icon { transition: opacity .2s; }
     .theme-toggle[aria-pressed="false"] .toggle-icon { opacity: .4; }
@@ -203,56 +197,10 @@
       background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px;
       color: var(--warn-text); text-align: center; line-height: 1.6; font-size: 13px;
     }
-    .countdown { margin-top: 24px; text-align: center; }
-    .countdown.celebrating .cd-title { visibility: hidden; }
-    .cd-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; }
-    .cd-mode {
-      min-height: 34px; padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px;
-      background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
-      transition: background-color .2s, color .2s, border-color .2s;
-    }
-    .cd-mode:hover { background: var(--card-hover); }
-    .cd-mode.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    .cd-box { position: relative; }
-    .cd-box.celebrate .cd-grid { opacity: .12; }
-    .cd-overlay {
-      display: none; position: absolute; inset: -4px; z-index: 2;
-      flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      border: 1px solid var(--accent); border-radius: var(--radius);
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-    }
-    .cd-box.celebrate .cd-overlay { display: flex; animation: appear .5s ease; }
-    .cd-hny { font-size: 26px; font-weight: 600; color: var(--h2); }
-    .cd-hny-sub { font-size: 13px; color: var(--muted); }
-    .ny-map { margin-top: 18px; }
-    .ny-bands { display: flex; gap: 2px; margin-bottom: 18px; }
-    .ny-band {
-      position: relative; flex: 1; height: 30px; border-radius: 4px;
-      border: 1px solid var(--border-soft);
-      background: color-mix(in srgb, var(--card) 60%, transparent);
-      transition: background-color .4s ease, border-color .4s ease;
-    }
-    .ny-band.on { background: color-mix(in srgb, var(--accent) 65%, transparent); border-color: var(--accent); }
-    .ny-band.me { outline: 2px solid var(--h2); outline-offset: 1px; }
-    .ny-lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font-size: 9px; color: var(--faint); white-space: nowrap; }
-    .ny-status { font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .ny-note { font-size: 11px; color: var(--faint); margin-top: 4px; }
-    @media (max-width: 600px) { .cd-hny { font-size: 20px; } .ny-band { height: 26px; } }
-    .cd-title { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-    .cd-grid { display: flex; justify-content: center; gap: 10px; }
-    .cd-unit {
-      display: flex; flex-direction: column; align-items: center; min-width: 72px; padding: 10px 8px;
-      border: 1px solid var(--border-soft); border-radius: var(--radius);
-      background: color-mix(in srgb, var(--card) 70%, transparent);
-      transition: background-color .3s ease, border-color .3s ease;
-    }
-    .cd-num { font-size: 28px; font-weight: 300; color: var(--h2); font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .cd-label { font-size: 11px; color: var(--faint); }
-    @media (max-width: 600px) {
-      .cd-grid { gap: 6px; }
-      .cd-unit { min-width: 0; flex: 1; max-width: 80px; padding: 8px 4px; }
-      .cd-num { font-size: 22px; }
-    }
+    .pun { font-weight: 700; color: var(--text); }
+    .chg { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
+    .chg:last-child { border-bottom: 0; }
+    .chg-date { display: inline-block; margin-bottom: 2px; font-size: 12px; color: var(--faint); }
     .date { text-align: center; color: var(--faint); font-size: 13px; margin-top: 25px; }
 
     @media (max-width: 600px) {
@@ -297,7 +245,7 @@
       </button>
     </div>
 
-    <h1><span class="hat-letter">П<svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M7 38 C9 18 24 7 41 9 C50 10 55 13 58 18 C60 26 59 32 57 38 Z" fill="#d42a3c"/><path d="M41 9 C50 10 55 13 58 18 C60 26 59 32 57 38 L48 38 C51 26 48 14 41 9 Z" fill="#a81d2e" opacity=".5"/><rect x="2" y="33" width="60" height="12" rx="6" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="58" cy="17" r="6.5" fill="#fff" stroke="rgba(0,0,0,.18)"/></svg></span>равила Сада Шелкопрядов 🎻</h1>
+    <h1>Правила Сада Шелкопрядов 🎻</h1>
     <p class="subtitle">Выберите интересующий вас раздел</p>
 
     <div class="search-wrap">
@@ -331,6 +279,11 @@
         📩 Апелляция
       </button>
 
+      <button type="button" class="tab-button"
+        onclick="showTab('changes', this)">
+        📝 Изменения
+      </button>
+
       <button type="button" class="tab-button admin-button"
         onclick="showTab('admin', this)">
         👷‍♂️ Как стать админом?
@@ -345,17 +298,17 @@
 
       <h3>1.1 Оскорбления</h3>
 
-      <p>Оскорбления внешности, пола, возраста, родителей, религии, этноса и другие подобные выпады наказываются предупреждением (варном) и мутом на 30 минут.</p>
+      <p>Оскорбления внешности, пола, возраста, родителей, религии, этноса и другие подобные выпады.<br>Наказание: <span class="pun">мут на 30 минут.</span></p>
 
-      <p>За менее серьёзные оскорбления администрация может выдать только мут на 5 минут.</p>
+      <p>Менее серьёзные оскорбления, которые участник может воспринять близко к сердцу (например, неличностные оскорбления).<br>Наказание: <span class="pun">мут от 3 до 5 минут.</span></p>
 
       <p>Дружеские подколы и шутливые перепалки разрешены, если никто не проявляет настоящую агрессию.</p>
 
       <h3>1.2 Ссоры и конфликты</h3>
 
-      <p>Не стоит превращать обычное общение в ссоры и выяснение отношений. Если администрация посчитает, что конфликт вышел за допустимые рамки, участники могут получить мут на 10 минут.</p>
+      <p>Не стоит превращать обычное общение в ссоры и выяснение отношений. Если администрация посчитает, что конфликт вышел за допустимые рамки, участники могут получить:<br><span class="pun">мут на 10 минут.</span></p>
 
-      <p>При повторном нарушении мут может быть увеличен до 30 минут или до другого срока, который администрация посчитает нужным.</p>
+      <p>При повторном нарушении наказание может быть увеличено:<br><span class="pun">мут до 30 минут или до другого срока, который администрация посчитает нужным.</span></p>
 
       <h3>1.3 Провокации</h3>
 
@@ -363,7 +316,7 @@
 
       <p>Если вас пытаются спровоцировать, не ведитесь и не отвечайте агрессией. Лучше прекратите спор и обратитесь к администрации, если ситуация не прекращается.</p>
 
-      <p>Участники, которые намеренно провоцируют других на конфликты, также могут получить наказание. При повторном нарушении администрация может увеличить срок мута до 30 минут или наказание, которое администрация посчитает более подходящим.</p>
+      <p>Участники, которые намеренно провоцируют других на конфликты, также могут получить наказание. При повторном нарушении администрация может увеличить наказание:<br><span class="pun">мут до 30 минут или наказание, которое администрация посчитает более подходящим.</span></p>
 
     </div>
 
@@ -376,7 +329,7 @@
 
       <p>Запрещено публиковать видео, GIF, стикеры и изображения с сексуальными сценами, расчленением и убийствами.</p>
 
-      <p>За первое нарушение предусмотрен мут на 10–20 минут. При повторной публикации подобного контента выдаётся мут на 24 часа.</p>
+      <p>За первое нарушение предусмотрено:<br><span class="pun">мут на 10–20 минут.</span><br>При повторной публикации подобного контента выдаётся:<br><span class="pun">мут на 24 часа.</span></p>
 
       <h3>2.2 Реклама и пиар</h3>
 
@@ -384,13 +337,13 @@
 
       <p>Также запрещён скрытый пиар (пересылка постов из своих каналов, зазывание в профиль и т. д.) и рекламная рассылка участникам чата в личные сообщения.</p>
 
-      <p>За пиар и рекламу выдаётся предупреждение (варн).</p>
+      <p>За пиар и рекламу выдаётся:<br><span class="pun">предупреждение (варн).</span></p>
 
       <h3>2.3 Спам и флуд</h3>
 
       <p>Четыре и более одинаковых или практически одинаковых сообщений или материалов подряд считаются спамом.</p>
 
-      <p>За спам выдаётся предупреждение (варн). Если участник продолжает спамить — выдаётся варн и мут на 10 минут либо наказание, которое администрация посчитает правильным.</p>
+      <p>За спам выдаётся:<br><span class="pun">предупреждение (варн).</span><br>Если участник продолжает спамить — выдаётся:<br><span class="pun">варн и мут на 10 минут либо наказание, которое администрация посчитает правильным.</span></p>
 
     </div>
 
@@ -401,7 +354,7 @@
 
       <p>Запрещено использовать вторые аккаунты (твинки) для обхода действующего мута или бана, а также чтобы продолжить конфликт или нарушения с другого профиля.</p>
 
-      <p>При обнаружении обхода наказания оба аккаунта (основной и твинк) получают перманентный бан.</p>
+      <p>При обнаружении обхода наказания оба аккаунта (основной и твинк) получают:<br><span class="pun">перманентный бан.</span></p>
 
     </div>
 
@@ -453,40 +406,23 @@
 
     </div>
 
+    <!-- VI. ИЗМЕНЕНИЯ. Записи лежат в массиве CHANGELOG в скрипте ниже (там же инструкция: максимум 50 записей). -->
+    <div id="changes" class="content">
+
+      <h2>📝 Изменения</h2>
+
+      <p>Здесь собраны последние изменения правил и сайта. Новые записи — сверху.</p>
+
+      <div id="changesList"></div>
+
+    </div>
+
     <div class="warning">
       Если вы являетесь администратором и нарушили правила, вас снимут с должности, а затем так же, как и всем, выдадут наказание (админка к вам не вернётся). Однако вы можете подать апелляцию на возврат прав администратора, и, возможно, вам их вернут.
     </div>
 
-    <div class="countdown" id="countdown">
-      <div class="cd-title" id="cdTitle">🎄 До Нового <span id="cdYear">2027</span> года осталось</div>
-
-      <div class="cd-modes" role="group" aria-label="Режим отсчёта">
-        <button type="button" class="cd-mode active" data-mode="local" aria-pressed="true">Моё время</button>
-        <button type="button" class="cd-mode" data-mode="last" aria-pressed="false">Последний пояс (UTC−12)</button>
-      </div>
-
-      <div class="cd-box" id="cdBox">
-        <div class="cd-grid">
-          <div class="cd-unit"><span class="cd-num" id="cdD">0</span><span class="cd-label" id="cdDL">дней</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-label" id="cdHL">часов</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-label" id="cdML">минут</span></div>
-          <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-label" id="cdSL">секунд</span></div>
-        </div>
-        <div class="cd-overlay" aria-live="polite">
-          <div class="cd-hny">🎆 С Новым годом! 🎆</div>
-          <div class="cd-hny-sub" id="cdHnySub"></div>
-        </div>
-      </div>
-
-      <div class="ny-map">
-        <div class="ny-bands" id="nyBands"></div>
-        <div class="ny-status" id="nyStatus"></div>
-        <div class="ny-note">Схема по целым часовым поясам (слева запад, справа восток). Светлые полосы — Новый год уже наступил, рамка — ваш пояс.</div>
-      </div>
-    </div>
-
     <div class="date">
-      Последнее обновление: 31.12.2026
+      Последнее обновление: 01.01.2027
     </div>
 
   </div>
@@ -625,100 +561,60 @@
       readColor(); resize(); render(); start();
     })();
 
-    /* ---------- New Year countdown + timezone map ---------- */
+    /* ---------- Changelog ---------- */
+    /* =====================================================================
+       ЖУРНАЛ ИЗМЕНЕНИЙ — ИНСТРУКЦИЯ ДЛЯ РЕДАКТОРА (Claude)
+       1. Новые записи добавляй В НАЧАЛО массива CHANGELOG (новые сверху).
+       2. В массиве должно быть НЕ БОЛЕЕ 50 записей (CHANGELOG_MAX).
+          После добавления новых ОБЯЗАТЕЛЬНО удаляй самые старые записи
+          (с конца массива), пока не останется 50.
+       3. Дату пиши как 'ГГГГ-ММ-ДД'. Надпись «N дней назад» считается
+          автоматически (0 дней назад — если изменение сделано сегодня).
+       4. Число 50 на самом сайте нигде не пишем.
+       5. После изменений обнови строку «Последнее обновление» внизу страницы.
+       ===================================================================== */
+    var CHANGELOG_MAX = 50;
+    var CHANGELOG = [
+      { date: '2027-01-01', text: 'Добавлена вкладка «Изменения» со счётчиком «дней назад».' },
+      { date: '2027-01-01', text: 'Уточнены наказания за оскорбления: за оскорбления внешности, пола, возраста, родителей, религии и этноса теперь только мут на 30 минут (без варна), а за менее серьёзные, неличностные оскорбления — мут от 3 до 5 минут.' },
+      { date: '2027-01-01', text: 'Все наказания в правилах выделены жирным шрифтом и вынесены на отдельную строку.' },
+      { date: '2027-01-01', text: 'Убрано новогоднее оформление: отсчёт до Нового года, схема часовых поясов и шапка на заголовке. Снег остался, его можно выключить кнопкой.' },
+      { date: '2026-12-31', text: 'Добавлена кнопка включения и выключения снега.' },
+      { date: '2026-12-31', text: 'Вкладки «Контент 18+/21+» и «Реклама и спам» объединены в одну — «Запрещённый контент». Сами правила не менялись, разделы перенумерованы.' },
+      { date: '2026-12-31', text: 'Заголовок исправлен на «Правила Сада Шелкопрядов».' },
+      { date: '2026-12-16', text: 'Добавлен поиск по всем правилам.' },
+      { date: '2026-12-16', text: 'Добавлена светлая тема и переключатель тем.' },
+      { date: '2026-12-16', text: 'На фон страницы добавлены мировые часы.' },
+      { date: '2026-12-16', text: 'Обновлены требования в разделе «Как стать админом?»: неделя в чате и знание правил сообщества.' },
+      { date: '2026-11-30', text: 'Опубликована текущая версия правил.' }
+    ];
+
     (function () {
-      var H = 3600000;
-      var PLACES = {
-        14: 'Киритимати', 13: 'Тонга, Самоа', 12: 'Окленд, Фиджи', 11: 'Сидней, Мельбурн', 10: 'Владивосток, Брисбен',
-        9: 'Токио, Сеул', 8: 'Пекин, Сингапур', 7: 'Бангкок, Джакарта', 6: 'Омск, Дакка', 5: 'Екатеринбург, Ташкент',
-        4: 'Дубай, Баку', 3: 'Москва, Стамбул', 2: 'Киев, Каир', 1: 'Берлин, Париж', 0: 'Лондон, Лиссабон',
-        '-1': 'Азорские острова', '-2': 'Южная Георгия', '-3': 'Сан-Паулу, Буэнос-Айрес', '-4': 'Каракас, Сантьяго',
-        '-5': 'Нью-Йорк, Торонто', '-6': 'Чикаго, Мехико', '-7': 'Денвер, Финикс', '-8': 'Лос-Анджелес, Ванкувер',
-        '-9': 'Аляска', '-10': 'Гавайи', '-11': 'Паго-Паго', '-12': 'остров Бейкер'
-      };
       function plural(n, a, b, c) {
         var m = n % 100, d = n % 10;
         if (m > 10 && m < 15) return c;
         return d === 1 ? a : (d > 1 && d < 5) ? b : c;
       }
-      function pad(n) { return n < 10 ? '0' + n : '' + n; }
-      function lab(o) { return 'UTC' + (o > 0 ? '+' + o : o < 0 ? '\u2212' + (-o) : '\u00B10'); }
-
-      var el = {};
-      ['D', 'H', 'M', 'S', 'DL', 'HL', 'ML', 'SL'].forEach(function (k) { el[k] = document.getElementById('cd' + k); });
-      var yearEl = document.getElementById('cdYear');
-      var box = document.getElementById('cdBox');
-      var wrap = document.getElementById('countdown');
-      var sub = document.getElementById('cdHnySub');
-      var modeBtns = document.querySelectorAll('.cd-mode');
-      var mode = 'local';
-      try { if (localStorage.getItem('sg-cdmode') === 'last') mode = 'last'; } catch (e) {}
-
-      /* map bands: west (-12) on the left, east (+14) on the right */
-      var bandsEl = document.getElementById('nyBands');
-      var me = Math.max(-12, Math.min(14, Math.round(-new Date().getTimezoneOffset() / 60)));
-      var bands = [];
-      for (var o = -12; o <= 14; o++) {
-        var d = document.createElement('div');
-        d.className = 'ny-band' + (o === me ? ' me' : '');
-        d.title = lab(o) + ' — ' + PLACES[o] + (o === me ? ' (ваш пояс)' : '');
-        if (o % 6 === 0) { var l = document.createElement('span'); l.className = 'ny-lbl'; l.textContent = lab(o); d.appendChild(l); }
-        bandsEl.appendChild(d);
-        bands.push({ el: d, o: o, on: false });
+      function daysAgo(iso) {
+        var p = iso.split('-');
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        var n = new Date();
+        var today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        return Math.max(0, Math.round((today - d) / 86400000));
       }
-      var statusEl = document.getElementById('nyStatus');
-
-      function moment(y) { return mode === 'last' ? Date.UTC(y, 0, 1, 12) : new Date(y, 0, 1).getTime(); }
-
-      function updateMap(now) {
-        var yc = new Date(now).getUTCFullYear();
-        var yn = now >= Date.UTC(yc, 0, 2, 12) ? yc + 1 : yc;
-        var count = 0, lastO = null;
-        bands.forEach(function (b) {
-          var on = now >= Date.UTC(yn, 0, 1) - b.o * H;
-          if (on) { count++; if (lastO === null || b.o < lastO) lastO = b.o; }
-          if (on !== b.on) { b.on = on; b.el.classList.toggle('on', on); }
-        });
-        if (count === 0) statusEl.textContent = 'Первым Новый год встретит: ' + PLACES[14] + ' (' + lab(14) + ')';
-        else if (count === bands.length) statusEl.textContent = 'Новый год наступил во всех часовых поясах 🎉';
-        else statusEl.textContent = 'Новый год уже наступил в ' + count + ' из ' + bands.length + ' поясов. Последними встретили: ' + PLACES[lastO] + ' (' + lab(lastO) + ')';
-      }
-
-      function tick() {
-        var now = Date.now();
-        var y = mode === 'last' ? new Date(now).getUTCFullYear() : new Date(now).getFullYear();
-        var ny = moment(y);
-        var celebrate = now >= ny && now < ny + 24 * H;
-        var target = celebrate ? ny : (now < ny ? ny : moment(y + 1));
-        var year = mode === 'last' ? new Date(target).getUTCFullYear() : new Date(target).getFullYear();
-        var left = celebrate ? 0 : Math.max(0, Math.floor((target - now) / 1000));
-        var dd = Math.floor(left / 86400), hh = Math.floor(left % 86400 / 3600),
-            mm = Math.floor(left % 3600 / 60), ss = left % 60;
-        yearEl.textContent = year;
-        el.D.textContent = dd; el.H.textContent = pad(hh); el.M.textContent = pad(mm); el.S.textContent = pad(ss);
-        el.DL.textContent = plural(dd, 'день', 'дня', 'дней');
-        el.HL.textContent = plural(hh, 'час', 'часа', 'часов');
-        el.ML.textContent = plural(mm, 'минута', 'минуты', 'минут');
-        el.SL.textContent = plural(ss, 'секунда', 'секунды', 'секунд');
-        box.classList.toggle('celebrate', celebrate);
-        wrap.classList.toggle('celebrating', celebrate);
-        if (celebrate) sub.textContent = 'Добро пожаловать в ' + year + ' год ✨';
-        updateMap(now);
-      }
-
-      function setMode(m) {
-        mode = m;
-        try { localStorage.setItem('sg-cdmode', m); } catch (e) {}
-        modeBtns.forEach(function (b) {
-          var on = b.getAttribute('data-mode') === m;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        tick();
-      }
-      modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
-      setMode(mode);
-      setInterval(tick, 1000);
+      var box = document.getElementById('changesList');
+      CHANGELOG.slice(0, CHANGELOG_MAX).forEach(function (c) {
+        var n = daysAgo(c.date), p = c.date.split('-');
+        var el = document.createElement('p');
+        el.className = 'chg';
+        var date = document.createElement('span');
+        date.className = 'chg-date';
+        date.textContent = p[2] + '.' + p[1] + '.' + p[0] + ' · ' + n + ' ' + plural(n, 'день', 'дня', 'дней') + ' назад';
+        el.appendChild(date);
+        el.appendChild(document.createElement('br'));
+        el.appendChild(document.createTextNode(c.text));
+        box.appendChild(el);
+      });
     })();
 
     /* ---------- Search ---------- */
@@ -733,7 +629,9 @@
       document.querySelectorAll('.content').forEach(function (sec) {
         var title = sec.querySelector('h2').textContent.trim();
         sec.querySelectorAll(SEL).forEach(function (el) {
-          var text = el.textContent.replace(/\s+/g, ' ').trim();
+          var cl = el.cloneNode(true);
+          cl.querySelectorAll('br').forEach(function (br) { br.replaceWith(' '); });
+          var text = cl.textContent.replace(/\s+/g, ' ').trim();
           if (text) index.push({ el: el, sec: sec.id, title: title, text: text, low: text.toLowerCase() });
         });
       });
@@ -789,3 +687,4 @@
 
 </body>
 </html>
+
